@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.M. Consultoria - Direito do Trabalho em Moçambique</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0f172a;
+            --secondary-blue: #1e3a8a;
+            --accent-blue: #3b82f6;
+            --light-blue: #60a5fa;
+            --purple: #7c3aed;
+            --light-purple: #a855f7;
+            --gradient-start: #0f172a;
+            --gradient-end: #1e1b4b;
+            --text-light: #f8fafc;
+            --text-gray: #cbd5e1;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--secondary-blue) 50%, var(--gradient-end) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background Animation */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .neural-network {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.15;
+        }
+
+        .floating-icon {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.1;
+            color: var(--light-blue);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Header */
+        header {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--purple));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--text-light), var(--light-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--light-blue);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--purple));
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            color: var(--light-blue);
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero h2 span {
+            background: linear-gradient(135deg, var(--accent-blue), var(--light-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--light-blue);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-gray);
+        }
+
+        /* Chatbot Section */
+        .chatbot-section {
+            padding: 2rem 0 4rem;
+        }
+
+        .chat-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(124, 58, 237, 0.2));
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        .chat-title h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .chat-title p {
+            font-size: 0.875rem;
+            color: var(--text-gray);
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 1rem;
+            border-radius: 16px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.bot {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            align-self: flex-start;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, var(--accent-blue), var(--purple));
+            align-self: flex-end;
+        }
+
+        .chat-input-area {
+            padding: 1.5rem;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem;
+            color: var(--text-light);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .chat-input:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .chat-send {
+            background: linear-gradient(135deg, var(--accent-blue), var(--purple));
+            border: none;
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .chat-send:hover {
+            transform: scale(1.05);
+        }
+
+        /* Features Grid */
+        .features {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--purple));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(124, 58, 237, 0.2));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--light-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--glass-border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        /* News Section */
+        .news-section {
+            padding: 4rem 0;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .news-card:hover {
+            transform: scale(1.02);
+        }
+
+        .news-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--secondary-blue), var(--purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-date {
+            font-size: 0.875rem;
+            color: var(--light-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .news-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .news-card p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Links Section */
+        .links-section {
+            padding: 4rem 0;
+        }
+
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .link-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .link-item:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: var(--accent-blue);
+            transform: translateX(10px);
+        }
+
+        .link-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--purple));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .link-info h4 {
+            margin-bottom: 0.25rem;
+        }
+
+        .link-info p {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.9);
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--light-blue);
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--text-gray);
+            text-decoration: none;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--light-blue);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-blue);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .chat-messages {
+                height: 300px;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-blue);
+            border-radius: 4px;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            padding: 0 1.5rem 1rem;
+        }
+
+        .quick-btn {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: var(--light-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quick-btn:hover {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        /* Typing Indicator */
+        .typing {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1rem;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--light-blue);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <svg class="neural-network" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:0.3" />
+                    <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:0.3" />
+                </linearGradient>
+            </defs>
+            <g id="network"></g>
+        </svg>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>A.M. CONSULTORIA</h1>
+                        <p>CONSULTORIA INDEPENDENTE</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#chatbot">Chatbot</a></li>
+                        <li><a href="#casos">Casos Reais</a></li>
+                        <li><a href="#debate">Debate</a></li>
+                        <li><a href="#noticias">Notícias</a></li>
+                        <li><a href="#links">Links Úteis</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-badge">
+                <i class="fas fa-robot"></i>
+                <span>Powered by AI • Lei nº 13/2023</span>
+            </div>
+            <h2>Consultoria em <span>Direito do Trabalho</span> com Inteligência Artificial</h2>
+            <p>Esclareça suas dúvidas sobre legislação laboral em Moçambique de forma rápida, precisa e gratuita. Baseado na Lei do Trabalho nº 13/2023 de 25 de Agosto.</p>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">13+</div>
+                    <div class="stat-label">Anos de Experiência</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Colaboradores Geridos</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Disponibilidade</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Section -->
+    <section class="chatbot-section" id="chatbot">
+        <div class="container">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="chat-title">
+                        <h3>Assistente Virtual A.M.</h3>
+                        <p>Especialista em Direito do Trabalho Moçambicano</p>
+                    </div>
+                    <div style="margin-left: auto; display: flex; gap: 0.5rem;">
+                        <i class="fas fa-circle" style="color: #10b981; font-size: 0.5rem;"></i>
+                        <span style="font-size: 0.75rem; color: var(--text-gray);">Online</span>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot">
+                        <strong>👋 Olá! Sou o Assistente Virtual da A.M. Consultoria.</strong><br><br>
+                        Estou aqui para ajudar com questões sobre:<br>
+                        • Contratos de trabalho (Art. 37-54)<br>
+                        • Férias e descanso (Art. 104-116)<br>
+                        • Remuneração (Art. 117-131)<br>
+                        • Despedimento e rescisão (Art. 135-147)<br>
+                        • Acidentes de trabalho (Art. 226-239)<br>
+                        • Greves e sindicatos (Art. 199-219)<br><br>
+                        Como posso ajudar você hoje?
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="quick-btn" onclick="sendQuickMessage('Quais são os tipos de contrato de trabalho?')">Tipos de Contrato</button>
+                    <button class="quick-btn" onclick="sendQuickMessage('Quantos dias de férias tenho direito?')">Direito a Férias</button>
+                    <button class="quick-btn" onclick="sendQuickMessage('Como funciona o despedimento por justa causa?')">Despedimento</button>
+                    <button class="quick-btn" onclick="sendQuickMessage('O que é assédio no trabalho?')">Assédio Laboral</button>
+                    <button class="quick-btn" onclick="sendQuickMessage('Quais são os direitos da mulher grávida?')">Proteção à Maternidade</button>
+                </div>
+
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="userInput" placeholder="Digite sua pergunta sobre direito do trabalho..." onkeypress="handleKeyPress(event)">
+                    <button class="chat-send" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="features" id="casos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Área de Conhecimento</h2>
+                <p>Compartilhe e acesse informações relevantes sobre direito do trabalho</p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- Casos Reais -->
+                <div class="feature-card" id="casos-reais">
+                    <div class="feature-icon">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <h3>Casos Reais</h3>
+                    <p>Upload de casos práticos e exemplos reais relacionados com a aplicação da Lei do Trabalho em Moçambique. Compartilhe experiências e aprenda com situações concretas.</p>
+                    <div class="upload-area" onclick="document.getElementById('fileUpload').click()">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: var(--accent-blue); margin-bottom: 0.5rem;"></i>
+                        <p>Clique para fazer upload de arquivos</p>
+                        <small style="color: var(--text-gray);">PDF, DOC, DOCX (máx. 10MB)</small>
+                    </div>
+                    <input type="file" id="fileUpload" style="display: none;" accept=".pdf,.doc,.docx" onchange="handleFileUpload(this)">
+                </div>
+
+                <!-- Debate -->
+                <div class="feature-card" id="debate-section">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Fórum de Debate</h3>
+                    <p>Deixe suas situações laborais para discussão da comunidade. Interaja com outros profissionais e obtenha diferentes perspectivas sobre questões do dia a dia.</p>
+                    <div class="upload-area" style="cursor: default;">
+                        <textarea placeholder="Descreva sua situação para debate..." style="width: 100%; background: transparent; border: none; color: var(--text-light); resize: none; height: 80px; outline: none;"></textarea>
+                        <button style="margin-top: 1rem; background: linear-gradient(135deg, var(--accent-blue), var(--purple)); border: none; padding: 0.75rem 1.5rem; border-radius: 8px; color: white; cursor: pointer; width: 100%;">
+                            Publicar para Debate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Notícias -->
+                <div class="feature-card" id="noticias-section">
+                    <div class="feature-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3>Notícias & Atualizações</h3>
+                    <p>Mantenha-se atualizado sobre as últimas novidades em legislação trabalhista, jurisprudência e decisões relevantes do Ministério do Trabalho de Moçambique.</p>
+                    <div class="upload-area" onclick="openNewsModal()">
+                        <i class="fas fa-plus-circle" style="font-size: 2rem; color: var(--purple); margin-bottom: 0.5rem;"></i>
+                        <p>Adicionar nova notícia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news-section" id="noticias">
+        <div class="container">
+            <div class="section-title">
+                <h2>Últimas Notícias</h2>
+                <p>Atualizações sobre direito do trabalho em Moçambique</p>
+            </div>
+            
+            <div class="news-grid" id="newsGrid">
+                <div class="news-card">
+                    <div class="news-image">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">25 de Agosto de 2023</div>
+                        <h3>Publicação da Nova Lei do Trabalho</h3>
+                        <p>A Lei nº 13/2023 revoga a anterior Lei nº 23/2007, trazendo atualizações importantes sobre contratos a prazo, teletrabalho e proteção de dados.</p>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">Artigo 14</div>
+                        <h3>Licença por Maternidade</h3>
+                        <p>A trabalhadora tem direito a 90 dias consecutivos de licença por maternidade, podendo iniciar 20 dias antes da data provável do parto.</p>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <i class="fas fa-laptop-house"></i>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">Artigo 3º</div>
+                        <h3>Regulamentação do Teletrabalho</h3>
+                        <p>A nova lei reconhece formalmente o teletrabalho como modalidade especial de prestação de trabalho, exigindo regulamentação específica.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Links Section -->
+    <section class="links-section" id="links">
+        <div class="container">
+            <div class="section-title">
+                <h2>Links Úteis</h2>
+                <p>Recursos importantes para profissionais e trabalhadores</p>
+            </div>
+            
+            <div class="links-list" id="linksList">
+                <div class="link-item" onclick="window.open('https://www.mite.gov.mz', '_blank')">
+                    <div class="link-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <div class="link-info">
+                        <h4>Ministério do Trabalho e Emprego</h4>
+                        <p>Portal oficial do MITE com legislação e formulários</p>
+                    </div>
+                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--text-gray);"></i>
+                </div>
+                
+                <div class="link-item" onclick="window.open('https://www.boletim.gov.mz', '_blank')">
+                    <div class="link-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="link-info">
+                        <h4>Boletim da República</h4>
+                        <p>Acesso à publicação oficial da Lei nº 13/2023</p>
+                    </div>
+                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--text-gray);"></i>
+                </div>
+                
+                <div class="link-item" onclick="window.open('https://www.ilo.org', '_blank')">
+                    <div class="link-icon">
+                        <i class="fas fa-globe-africa"></i>
+                    </div>
+                    <div class="link-info">
+                        <h4>OIT - Organização Internacional do Trabalho</h4>
+                        <p>Convenções e recomendações internacionais ratificadas por Moçambique</p>
+                    </div>
+                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--text-gray);"></i>
+                </div>
+                
+                <div class="link-item" onclick="openAddLinkModal()">
+                    <div class="link-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="link-info">
+                        <h4>Adicionar Novo Link</h4>
+                        <p>Clique para contribuir com recursos úteis</p>
+                    </div>
+                    <i class="fas fa-chevron-right" style="margin-left: auto; color: var(--text-gray);"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>A.M. Consultoria, EI</h4>
+                    <p>Consultoria independente especializada em Gestão de Recursos Humanos e Direito do Trabalho em Moçambique.</p>
+                    <p style="margin-top: 1rem;"><strong>NUIT:</strong> 102678923</p>
+                    <p><strong>Alvará:</strong> 8777/10/01/PS/2021</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-envelope" style="margin-right: 0.5rem;"></i> amconsultoriaei@gmail.com</p>
+                    <p><i class="fas fa-phone" style="margin-right: 0.5rem;"></i> +258 874 999 936 (Emola)</p>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right: 0.5rem;"></i> Av. Guerra Popular, Bairro Matola A, Nº 312, Maputo</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Serviços</h4>
+                    <p>• Consultoria em RH</p>
+                    <p>• Compliance Laboral</p>
+                    <p>• Gestão de Operações</p>
+                    <p>• Análise de Dados</p>
+                    <p>• Treinamento & Coaching</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="mailto:amconsultoriaei@gmail.com"><i class="fas fa-envelope"></i></a>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.875rem;">Suporte técnico disponível via Emola</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 A.M. Consultoria, EI. Todos os direitos reservados. | Desenvolvido com <i class="fas fa-heart" style="color: var(--purple);"></i> e Inteligência Artificial</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Neural Network Animation
+        function createNeuralNetwork() {
+            const svg = document.getElementById('network');
+            const nodes = [];
+            const numNodes = 20;
+            
+            for (let i = 0; i < numNodes; i++) {
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                const x = Math.random() * 1000;
+                const y = Math.random() * 1000;
+                circle.setAttribute('cx', x);
+                circle.setAttribute('cy', y);
+                circle.setAttribute('r', Math.random() * 3 + 2);
+                circle.setAttribute('fill', '#3b82f6');
+                circle.setAttribute('opacity', '0.5');
+                svg.appendChild(circle);
+                nodes.push({x, y, element: circle});
+            }
+            
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const distance = Math.sqrt(
+                        Math.pow(nodes[i].x - nodes[j].x, 2) + 
+                        Math.pow(nodes[i].y - nodes[j].y, 2)
+                    );
+                    if (distance < 300) {
+                        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                        line.setAttribute('x1', nodes[i].x);
+                        line.setAttribute('y1', nodes[i].y);
+                        line.setAttribute('x2', nodes[j].x);
+                        line.setAttribute('y2', nodes[j].y);
+                        line.setAttribute('stroke', 'url(#grad1)');
+                        line.setAttribute('stroke-width', '0.5');
+                        line.setAttribute('opacity', '0.3');
+                        svg.insertBefore(line, svg.firstChild);
+                    }
+                }
+            }
+        }
+
+        createNeuralNetwork();
+
+        // Chatbot Logic
+        const knowledgeBase = {
+            'contrato': {
+                keywords: ['contrato', 'tipo', 'prazo', 'tempo indeterminado'],
+                response: `Segundo a Lei nº 13/2023 (Art. 37-54), existem vários tipos de contrato:
+
+<strong>1. Contrato a Prazo Certo:</strong>
+• Duração máxima: 2 anos (Art. 43)
+• Pode ser renovado 2 vezes
+• Deve ser por escrito se superior a 90 dias
+• Micro/pequenos empregadores: livre nos primeiros 8 anos
+
+<strong>2. Contrato por Tempo Indeterminado:</strong>
+• É a regra geral (presumido quando não há prazo)
+• Período probatório: até 2 meses (geral), 3 meses (técnicos médios), 6 meses (técnicos superiores)
+
+<strong>3. Contratos Especiais:</strong>
+• Teletrabalho (Art. 3º)
+• Trabalho temporário (Art. 87-91)
+• Trabalho a tempo parcial (Art. 102-103)
+
+Deseja saber mais sobre algum tipo específico?`
+            },
+            'ferias': {
+                keywords: ['férias', 'ferias', 'descanso', '30 dias', '12 dias'],
+                response: `De acordo com o Art. 108 da Lei nº 13/2023:
+
+<strong>Duração:</strong>
+• 1º ano: 12 dias de férias remuneradas
+• Anos subsequentes: 30 dias de férias remuneradas
+
+<strong>Características:</strong>
+• Direito irrenunciável (Art. 107)
+• Podem ser gozadas no ano civil ou no seguinte
+• Podem ser fracionadas, mas nunca em períodos inferiores a 6 dias
+• Acumulação máxima: 60 dias (dias excedentes caducam)
+
+<strong>Direitos durante férias:</strong>
+• Remuneração integral
+• Antiguidade preservada
+• Feriados não contam como dias de férias
+
+<strong>Adiamento:</strong> Por razões imperiosas ligadas à empresa, pode ser adiado para o ano seguinte (Art. 110).`
+            },
+            'despedimento': {
+                keywords: ['despedimento', 'rescindir', 'justa causa', 'indemnização'],
+                response: `A rescisão do contrato está regulada nos Art. 135-147:
+
+<strong>Por iniciativa do trabalhador (Art. 139):</strong>
+• Aviso prévio: 7 dias (mínimo)
+• Indemnização: 45 dias de salário por ano de serviço
+
+<strong>Por iniciativa do empregador (Art. 141-143):</strong>
+• Motivos estruturais, tecnológicos ou de mercado
+• Aviso prévio: 30 dias
+• Indemnização variável conforme salário:
+  - 1-7 salários mínimos: 30 dias/ano
+  - 7-18 salários mínimos: 15 dias/ano
+  - >18 salários mínimos: 5 dias/ano
+
+<strong>Despedimento coletivo (Art. 143):</strong>
+• >8 contratos (micro/pequenas) ou >10 (médias/grandes) em 3 meses
+• Procedimento de consulta obrigatório
+
+<strong>Proteção especial:</strong> Gestantes, lactantes e titulares de cargos sindicais têm proteção reforçada.`
+            },
+            'maternidade': {
+                keywords: ['maternidade', 'grávida', 'gravida', 'parto', 'licença'],
+                response: `Proteção à maternidade (Art. 12-15):
+
+<strong>Licença por Maternidade (Art. 14):</strong>
+• 90 dias consecutivos
+• Pode iniciar 20 dias antes da data provável do parto
+• Aplica-se a parto a termo ou prematuro, vivo ou morto
+• Remuneração pelo regime da segurança social
+
+<strong>Direitos especiais (Art. 13):</strong>
+• Não realizar trabalhos clinicamente desaconselhados
+• Não trabalhar nocturno a partir do 3º mês (salvo pedido próprio)
+• Intervalo para amamentação: 2 períodos de 30 minutos (ou 1 hora se horário contínuo) até 1 ano após a licença
+• Não pode ser despedida durante gravidez e até 1 ano após a licença
+
+<strong>Licença por Paternidade (Art. 15):</strong>
+• 7 dias (iniciados no dia seguinte ao nascimento)
+• 60 dias se morte ou incapacidade da progenitora`
+            },
+            'assedio': {
+                keywords: ['assédio', 'assedio', 'harassment', 'discriminação'],
+                response: `Assédio no trabalho (Art. 67-68):
+
+<strong>Conceito (Art. 68):</strong>
+Comportamentos e práticas inaceitáveis, ameaças, que causem ou sejam susceptíveis de causar dano físico, psicológico, sexual ou económico.
+
+<strong>Tipos:</strong>
+• <strong>Assédio sexual:</strong> Comportamento indesejado de carácter sexual (verbal, não-verbal ou físico)
+• <strong>Assédio por discriminação:</strong> Baseado em origem étnica, cor, sexo, religião, etc.
+
+<strong>Sanções:</strong>
+• Constitui infracção disciplinar grave
+• Indemnização de 20x o salário mínimo do sector se praticado pelo empregador ou superior hierárquico
+• Procedimento disciplinar obrigatório
+
+<strong>Proteção:</strong> O trabalhador que denunciar não pode ser prejudicado (Art. 152).`
+            },
+            'horario': {
+                keywords: ['horário', 'horario', '8 horas', '48 horas', 'trabalho'],
+                response: `Duração do trabalho (Art. 92-103):
+
+<strong>Período normal (Art. 93):</strong>
+• Máximo: 48 horas semanais / 8 horas diárias
+• Pode ser alargado até 9h se concedido meio-dia de descanso complementar
+• Média calculada por períodos de 6 meses
+
+<strong>Trabalho extraordinário (Art. 99):</strong>
+• Máximo: 96 horas/trimestre
+• Não mais que 8 horas/semana
+• Limite anual: 200 horas
+• Remuneração: normal + 50% (até 24h) ou + 100% (após 20h)
+
+<strong>Trabalho nocturno (Art. 100):</strong>
+• Entre 20h e início do período normal do dia seguinte
+• Acréscimo de 25% sobre a remuneração diurna
+
+<strong>Intervalos (Art. 97):</strong>
+• Mínimo 30 minutos, máximo 2 horas
+• No horário contínuo: mínimo 30 minutos (contados como tempo efectivo)`
+            },
+            'salario': {
+                keywords: ['salário', 'salario', 'remuneração', 'pagamento', 'dinheiro'],
+                response: `Remuneração (Art. 117-131):
+
+<strong>Conceito (Art. 117):</strong>
+Inclui salário base + prestações regulares e periódicas (directa ou indirectamente)
+
+<strong>Modalidades (Art. 119):</strong>
+• Por tempo
+• Por rendimento (produção)
+• Mista
+
+<strong>Forma de pagamento (Art. 123):</strong>
+• Em dinheiro ou espécie (máx. 25% da remuneração global)
+• No local de trabalho ou imediatamente após
+• Períodos: semanal, quinzenal ou mensal
+• Documento com discriminação obrigatório
+
+<strong>Garantias:</strong>
+• Irrenunciabilidade do direito (Art. 131)
+• Credor privilegiado em caso de insolvência (Art. 130)
+• Descontos máximos: 1/3 da remuneração mensal (Art. 124)
+
+<strong>Trabalho extraordinário/nocturno:</strong> Acréscimos de 50%, 100% ou 25% conforme o caso (Art. 125).`
+            },
+            'acidente': {
+                keywords: ['acidente', 'doença profissional', 'trabalho', 'seguro'],
+                response: `Acidentes de trabalho (Art. 226-239):
+
+<strong>Conceito (Art. 226):</strong>
+Sinistro no local e durante o tempo de trabalho que produza lesão, perturbação funcional ou doença, resultando em morte ou redução da capacidade.
+
+<strong>Também considerados:</strong>
+• Ida/regresso em transporte fornecido pelo empregador
+• Antes/depois do trabalho, relacionado com preparação/termo
+• Serviços prestados fora do local, sob direcção do empregador
+
+<strong>Deveres do empregador (Art. 232):</strong>
+• Primeiros socorros e transporte
+• Assistência médica e medicamentosa
+• Fornecimento de aparelhos de prótese
+• Custos de funeral em caso de morte
+
+<strong>Direito à reparação (Art. 233):</strong>
+• Pensão (incapacidade permanente)
+• Indemnização (incapacidade temporária)
+• Seguro colectivo obrigatório (Art. 235)
+
+<strong>Prescrição:</strong> 1 ano a contar da alta ou do acidente (se morte/incapacidade permanente).`
+            },
+            'greve': {
+                keywords: ['greve', 'paralisação', 'sindicato', 'direito'],
+                response: `Direito à greve (Art. 199-219):
+
+<strong>Conceito (Art. 199):</strong>
+Abstenção colectiva e concertada da prestação de trabalho para persuadir o empregador.
+
+<strong>Princípios (Art. 201-204):</strong>
+• Decidida por organismos sindicais ou assembleia de trabalhadores (20% mínimo)
+• Tentativa prévia de resolução por meios alternativos
+• Proibido durante vigência de instrumentos de regulamentação colectiva (salvo grave violação)
+• Liberdade de trabalhar (não pode haver coacção)
+
+<strong>Procedimento (Art. 211):</strong>
+• Pré-aviso: 5 dias úteis (7 dias para serviços essenciais)
+• Caderno reivindicativo obrigatório
+• Serviços mínimos indispensáveis
+
+<strong>Proibições:</strong>
+• Lock-out (Art. 207)
+• Substituição de grevistas por novos trabalhadores
+• Discriminação por participação em greve
+
+<strong>Serviços essenciais (Art. 209):</strong> Saúde, água, energia, combustíveis, telecomunicações, etc.`
+            },
+            'sindicato': {
+                keywords: ['sindicato', 'sindical', 'comissão', 'delegado'],
+                response: `Liberdade sindical (Art. 148-168):
+
+<strong>Direitos (Art. 148):</strong>
+• Livre associação sem discriminação
+• Independência do Estado, partidos e religiões (Art. 149)
+
+<strong>Estruturas (Art. 161):</strong>
+• Delegado sindical (pequenas empresas)
+• Comité sindical/empresa
+• Sindicato
+• Confederação geral
+
+<strong>Proteções (Art. 167):</strong>
+• Membros dos órgãos sociais não podem ser transferidos sem consulta
+• Proibido despedimento sem justa causa por exercício de funções sindicais
+
+<strong>Atribuições:</strong>
+• Negociação colectiva (Art. 170-185)
+• Participação na elaboração de legislação
+• Resolução de conflitos
+
+<strong>Quota sindical:</strong> Livre adesão, cobrança apenas para associados (Art. 153).`
+            }
+        };
+
+        function findBestResponse(input) {
+            const lowerInput = input.toLowerCase();
+            let bestMatch = null;
+            let maxScore = 0;
+
+            for (const [key, data] of Object.entries(knowledgeBase)) {
+                let score = 0;
+                for (const keyword of data.keywords) {
+                    if (lowerInput.includes(keyword.toLowerCase())) {
+                        score += 1;
+                    }
+                }
+                if (score > maxScore) {
+                    maxScore = score;
+                    bestMatch = data.response;
+                }
+            }
+
+            if (maxScore === 0) {
+                return `Desculpe, não encontrei informação específica sobre essa questão na Lei nº 13/2023.
+
+Posso ajudar com:
+• Contratos de trabalho e tipos
+• Férias, descanso e horários
+• Despedimento e rescisão
+• Proteção à maternidade/paternidade
+• Assédio e discriminação
+• Remuneração e salários
+• Acidentes de trabalho
+• Greves e sindicatos
+
+Pode reformular a pergunta ou escolher um dos temas acima?`;
+            }
+
+            return bestMatch;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            // Add user message
+            addMessage(message, 'user');
+            input.value = '';
+
+            // Show typing indicator
+            showTyping();
+
+            // Simulate bot response
+            setTimeout(() => {
+                removeTyping();
+                const response = findBestResponse(message);
+                addMessage(response, 'bot');
+            }, 1500);
+        }
+
+        function sendQuickMessage(message) {
+            document.getElementById('userInput').value = message;
+            sendMessage();
+        }
+
+        function addMessage(text, sender) {
+            const container = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = `message ${sender}`;
+            div.innerHTML = text.replace(/\n/g, '<br>');
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showTyping() {
+            const container = document.getElementById('chatMessages');
+            const typing = document.createElement('div');
+            typing.className = 'message bot typing';
+            typing.id = 'typingIndicator';
+            typing.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+            container.appendChild(typing);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function removeTyping() {
+            const typing = document.getElementById('typingIndicator');
+            if (typing) typing.remove();
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // File Upload Handler
+        function handleFileUpload(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                alert(`Arquivo "${file.name}" selecionado para upload na área de Casos Reais.\n\nEm uma implementação completa, o arquivo seria enviado para o servidor e disponibilizado para consulta.`);
+            }
+        }
+
+        // Modal functions
+        function openNewsModal() {
+            const title = prompt('Título da notícia:');
+            if (title) {
+                const content = prompt('Conteúdo da notícia:');
+                if (content) {
+                    addNewsCard(title, content);
+                }
+            }
+        }
+
+        function addNewsCard(title, content) {
+            const grid = document.getElementById('newsGrid');
+            const card = document.createElement('div');
+            card.className = 'news-card';
+            const today = new Date().toLocaleDateString('pt-MZ');
+            
+            card.innerHTML = `
+                <div class="news-image">
+                    <i class="fas fa-newspaper"></i>
+                </div>
+                <div class="news-content">
+                    <div class="news-date">${today}</div>
+                    <h3>${title}</h3>
+                    <p>${content}</p>
+                </div>
+            `;
+            
+            grid.insertBefore(card, grid.firstChild);
+        }
+
+        function openAddLinkModal() {
+            const title = prompt('Nome do link:');
+            if (title) {
+                const url = prompt('URL do link:');
+                const desc = prompt('Descrição:');
+                if (url && desc) {
+                    addLinkItem(title, url, desc);
+                }
+            }
+        }
+
+        function addLinkItem(title, url, desc) {
+            const list = document.getElementById('linksList');
+            const item = document.createElement('div');
+            item.className = 'link-item';
+            item.onclick = () => window.open(url, '_blank');
+            
+            item.innerHTML = `
+                <div class="link-icon">
+                    <i class="fas fa-link"></i>
+                </div>
+                <div class="link-info">
+                    <h4>${title}</h4>
+                    <p>${desc}</p>
+                </div>
+                <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--text-gray);"></i>
+            `;
+            
+            list.insertBefore(item, list.lastElementChild);
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add floating icons
+        const icons = ['fa-balance-scale', 'fa-gavel', 'fa-book', 'fa-handshake', 'fa-users', 'fa-brain'];
+        icons.forEach((icon, index) => {
+            const div = document.createElement('div');
+            div.className = 'floating-icon';
+            div.innerHTML = `<i class="fas ${icon}"></i>`;
+            div.style.left = `${Math.random() * 100}%`;
+            div.style.top = `${Math.random() * 100}%`;
+            div.style.animationDelay = `${index * 0.5}s`;
+            div.style.fontSize = `${Math.random() * 2 + 1}rem`;
+            document.querySelector('.bg-animation').appendChild(div);
+        });
+    </script>
+</body>
+</html>
